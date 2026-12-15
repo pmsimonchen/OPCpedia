@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPC 信息聚合平台 · 超级个体信息基础设施</title>
+  <meta name="description" content="全国 OPC（一人公司/超级个体）信息聚合与决策服务平台——政策、项目、基地、资讯，一站查全、智能匹配。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="topbar" id="topbar">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="OPC 信息聚合平台首页">
+      <span class="brand-mark">OPC</span>
+      <span class="brand-text">信息聚合平台<small>ONE PERSON COMPANY</small></span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#home" class="nav-link active">首页</a>
+      <a href="#policy" class="nav-link">政策库</a>
+      <a href="#community" class="nav-link">基地社区</a>
+      <a href="#project" class="nav-link">项目赛事</a>
+      <a href="#news" class="nav-link">资讯动态</a>
+      <a href="#match" class="nav-link">供需对接</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" id="btnAi">AI 助手</button>
+      <button class="btn btn-primary" id="btnLogin">登录 / 注册</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-badge">✦ 全国 OPC 信息聚合与决策服务平台</div>
+    <h1>一个人的公司，<br /><span>一整座城市的信息。</span></h1>
+    <p class="hero-sub">政策 · 项目 · 基地 · 资讯，一站查全、智能匹配。<br />让每一位超级个体，都能被信息照亮。</p>
+
+    <div class="hero-search">
+      <span class="search-icon">⌕</span>
+      <input id="globalSearch" type="text" placeholder="试试搜索：杭州算力补贴、成都免费工位、AIGC 赛事…" autocomplete="off" />
+      <button class="btn btn-primary" id="btnSearch">智能搜索</button>
+    </div>
+    <div class="hero-hot">
+      <span>热门搜索：</span>
+      <button class="chip" data-search="算力券">算力券</button>
+      <button class="chip" data-search="免费工位">免费工位</button>
+      <button class="chip" data-search="OPC社区">OPC社区</button>
+      <button class="chip" data-search="杭州">杭州</button>
+      <button class="chip" data-search="AIGC">AIGC</button>
+    </div>
+
+    <!-- 数据看板 -->
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<!-- ============ 首页最新政策预览 ============ -->
+<section class="section section-alt" id="latest-policy">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">最新政策</h2>
+        <p class="section-desc">从 173 条全国 OPC 政策中，按时效筛选最近发布 · 点击卡片查看全文</p>
+      </div>
+      <button class="btn btn-outline" id="btnAllPolicy">查看全部政策 →</button>
+    </div>
+    <div class="cards-grid" id="latestPolicyList"></div>
+  </div>
+</section>
+
+<!-- ============ 城市分布 / 政策地图 ============ -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">全国 OPC 生态分布</h2>
+        <p class="section-desc">点击城市查看当地政策与社区（数据为演示样本，持续更新中）</p>
+      </div>
+      <div class="legend">
+        <span><i class="dot dot-lg"></i> 政策与社区密集</span>
+        <span><i class="dot dot-md"></i> 生态成型中</span>
+        <span><i class="dot dot-sm"></i> 政策起步</span>
+      </div>
+    </div>
+    <div class="city-map" id="cityMap"></div>
+  </div>
+</section>
+
+<!-- ============ 政策库 ============ -->
+<section class="section section-alt" id="policy">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">政策库 <span class="title-count" id="policyCount">0</span></h2>
+        <p class="section-desc">全国 OPC 政策大全 · 173 条结构化政策 · 多维筛选 · 原文可追溯 · 效力以官方发布为准</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-outline" id="btnExportPolicy">导出 CSV</button>
+        <button class="btn btn-outline" id="btnSelfTest">我能申请吗？自测 →</button>
+      </div>
+    </div>
+
+    <div class="filterbar" id="policyFilters">
+      <div class="filter-group">
+        <label>政策分类</label>
+        <select id="fCategory"><option value="">全部</option></select>
+      </div>
+      <div class="filter-group">
+        <label>地区</label>
+        <select id="fRegion"><option value="">全国</option></select>
+      </div>
+      <div class="filter-group">
+        <label>政策类型</label>
+        <select id="fType"><option value="">全部类型</option></select>
+      </div>
+      <div class="filter-group">
+        <label>层级</label>
+        <select id="fLevel"><option value="">全部层级</option></select>
+      </div>
+      <div class="filter-group">
+        <label>状态</label>
+        <select id="fStatus"><option value="">全部状态</option></select>
+      </div>
+      <div class="filter-group">
+        <label>排序</label>
+        <select id="fSort">
+          <option value="date">按日期（新→旧）</option>
+          <option value="amount">按支持额度</option>
+          <option value="name">按名称</option>
+        </select>
+      </div>
+      <div class="filter-group search-inline">
+        <label>关键词（名称 / 发布单位 / 文号 / 全文）</label>
+        <input id="fKeyword" type="text" placeholder="如：算力券、备案、300万、工信部…" />
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnResetPolicy">重置</button>
+    </div>
+
+    <div class="result-bar" id="resultBar"></div>
+
+    <div class="cards-grid" id="policyList"></div>
+    <div class="empty" id="policyEmpty" hidden>没有符合条件的政策，试试调整筛选条件。</div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- ============ 基地社区 ============ -->
+<section class="section" id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">基地 / 社区库 <span class="title-count" id="communityCount">0</span></h2>
+        <p class="section-desc">全国 115 个 OPC 社区 / 基地 · 多维筛选 · 来源可追溯 · 点击卡片查看详情</p>
+      </div>
+    </div>
+    <div class="filterbar" id="communityFilters">
+      <div class="filter-group">
+        <label>省份</label>
+        <select id="cProvince"><option value="">全部省份</option></select>
+      </div>
+      <div class="filter-group">
+        <label>城市</label>
+        <select id="cCity"><option value="">全部城市</option></select>
+      </div>
+      <div class="filter-group">
+        <label>特色标签</label>
+        <select id="cTag"><option value="">全部标签</option></select>
+      </div>
+      <div class="filter-group search-inline">
+        <label>关键词（名称 / 地址 / 服务 / 联系方式）</label>
+        <input id="cKeyword" type="text" placeholder="如：免租、算力券、跨境电商…" />
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnResetCommunity">重置</button>
+    </div>
+    <div class="result-bar" id="cResultBar"></div>
+    <div class="cards-grid" id="communityList"></div>
+    <div class="empty" id="communityEmpty" hidden>没有符合条件的社区。</div>
+    <div class="pagination" id="cPagination"></div>
+  </div>
+</section>
+
+<!-- ============ 项目与赛事 ============ -->
+<section class="section section-alt" id="project">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">项目与赛事</h2>
+        <p class="section-desc">以赛促产 · 项目清单 · 需求清单 · 落地台账</p>
+      </div>
+      <div class="segmented" id="projectTabs">
+        <button class="seg active" data-seg="projects">优质项目</button>
+        <button class="seg" data-seg="events">赛事日历</button>
+      </div>
+    </div>
+    <div id="projectPane" class="cards-grid"></div>
+    <div id="eventPane" class="cards-grid" hidden></div>
+  </div>
+</section>
+
+<!-- ============ 资讯动态 ============ -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">资讯动态</h2>
+        <p class="section-desc">政策速递 · 行业洞察 · 城市实践</p>
+      </div>
+      <div class="segmented" id="newsTabs">
+        <button class="seg active" data-news="all">全部</button>
+        <button class="seg" data-news="政策速递">政策速递</button>
+        <button class="seg" data-news="城市实践">城市实践</button>
+        <button class="seg" data-news="行业洞察">行业洞察</button>
+      </div>
+    </div>
+    <div class="news-list" id="newsList"></div>
+  </div>
+</section>
+
+<!-- ============ 供需对接 ============ -->
+<section class="section section-alt" id="match">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">供需 / 场景对接</h2>
+        <p class="section-desc">找机会 · 找能力 · 找活动 · 找政策（一期提供信息对接引导，交易由双方线下完成）</p>
+      </div>
+    </div>
+    <div class="match-grid">
+      <div class="match-card">
+        <div class="match-icon">◎</div>
+        <h3>找机会</h3>
+        <p>政府 / 国企发布的真实场景清单与业务订单，按赛道标签精准触达。</p>
+        <div class="opportunity-list" id="opportunityList"></div>
+      </div>
+      <div class="match-card">
+        <div class="match-icon">◇</div>
+        <h3>找能力</h3>
+        <p>填报你的服务能力与交付案例，平台基于标签智能匹配需求方。</p>
+        <form class="ability-form" id="abilityForm">
+          <input type="text" id="abName" placeholder="你的名字 / 团队名" required />
+          <input type="text" id="abSkill" placeholder="核心能力，如 AIGC 视频、智能体开发" required />
+          <select id="abCity"><option value="">所在城市</option></select>
+          <textarea id="abCase" rows="3" placeholder="简单描述一个交付案例（选填）"></textarea>
+          <button class="btn btn-primary" type="submit">提交能力登记表</button>
+          <p class="form-tip" id="formTip" hidden>已收到！这是演示原型，数据仅保存在本地页面。</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 底部 ============ -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">OPC</span>
+      <div><strong>OPC 信息聚合平台</strong><p>超级个体的信息基础设施</p></div>
+    </div>
+    <div class="footer-links">
+      <a href="#policy">政策库</a><a href="#community">基地社区</a><a href="#project">项目赛事</a><a href="#news">资讯动态</a><a href="#match">供需对接</a>
+    </div>
+    <p class="footer-note">本网站为演示原型，数据来自公开渠道整理，仅供参考。<br />政策效力与申报条件以各地官方最新发布为准。</p>
+  </div>
+</footer>
+
+<!-- ============ 详情弹窗 ============ -->
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ AI 助手 ============ -->
+<div class="ai-fab" id="aiFab" title="AI 助手">✦</div>
+<div class="ai-panel" id="aiPanel" hidden>
+  <div class="ai-head">
+    <div><span class="ai-avatar">✦</span><strong>OPC 智能助手</strong><small>基于站内数据的检索问答 · 演示版</small></div>
+    <button id="aiClose" aria-label="关闭">×</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">你好！我是 OPC 智能助手。可以问我政策补贴、社区工位、赛事报名等问题。<div class="ai-quick"><button>成都有什么OPC政策？</button><button>杭州哪里有多层算力补贴？</button><button>免费工位怎么找？</button></div></div>
+  </div>
+  <div class="ai-input-wrap">
+    <input id="aiInput" type="text" placeholder="输入你的问题…" />
+    <button id="aiSend" class="btn btn-primary btn-sm">发送</button>
+  </div>
+</div>
+
+<!-- ============ 自测弹窗 ============ -->
+<div class="modal-mask" id="testMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="testClose" aria-label="关闭">×</button>
+    <div class="test-head"><h2>我能申请哪些 OPC 政策？</h2><p>回答 4 个问题，为你筛选可能匹配的政策（演示版规则匹配）</p></div>
+    <div class="test-body" id="testBody"></div>
+    <div class="test-foot"><button class="btn btn-primary" id="testNext">下一步</button></div>
+  </div>
+</div>
+
+<script src="policies-data.js"></script>
+<script src="communities-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
