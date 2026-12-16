@@ -181,6 +181,7 @@ button{cursor:pointer}
 .status.报名中{background:#ecfdf5;color:#059669}
 .status.进行中{background:#eff6ff;color:#2563eb}
 .status.已结束{background:#f1f5f9;color:#64748b}
+.status.已截止{background:#fff7ed;color:#ea580c}
 .card h3{font-size:16px;line-height:1.45;margin-bottom:8px;color:var(--navy)}
 .card p{font-size:13px;color:var(--ink-2);line-height:1.7;flex:1}
 .card-highlight{

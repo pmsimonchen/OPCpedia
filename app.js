@@ -35,7 +35,7 @@ const STATS = [
   { num: COMMUNITIES.length, unit: '家', label: 'OPC 社区' },
   { num: new Set(COMMUNITIES.map(c => c.city)).size, unit: '座', label: '覆盖城市' },
   { num: 156, unit: '个', label: '优质项目' },
-  { num: 38, unit: '场', label: '赛事活动' },
+  { num: 26, unit: '场', label: '赛事活动' },
   { num: 12, unit: '类', label: '支持工具' },
 ];
 
@@ -72,6 +72,9 @@ const EVENTS = [
   { name: '苏州 OPC 大赛', organizer: '苏州市', tracks: '人工智能 OPC 创新', deadline: '已结束', prizes: '奖金池 200 万元', status: '已结束', city: '苏州', source: 'https://suzhouopc.com/' },
   { name: 'iCAN 2026 全国总决赛 · 北京亦庄 OPC 超级派', organizer: '北京经开区', tracks: 'AI 创新', deadline: '已结束', prizes: 'OPC 券 + 社区全周期孵化', status: '已结束', city: '北京', source: 'https://www.beijing.gov.cn/ywdt/gzdt/202612/t20261203_4965073.html' },
 ];
+
+// 真实赛事：全国 26 场 OPC 相关赛事（结构化自 competitions-data.js）
+const COMPETITIONS = (window.COMPETITIONS_DATA || []).map((c, i) => ({ ...c, rank: c.rank || i + 1 }));
 
 // 真实资讯：来自 ima 知识库「OPC实验室」的 OPC 热点摘要周报
 const WEEKLY_NEWS = (window.NEWS_DATA || []).map(n => ({
@@ -492,16 +495,111 @@ function renderProjects() {
   `).join('');
 }
 
+const COMPETITION_PAGE_SIZE = 12;
+let competitionPage = 1;
+let competitionFiltered = [];
+const COMPETITION_STATUS_ORDER = { '报名中': 0, '进行中': 1, '已截止': 2, '已结束': 3 };
+
+function initCompetitionFilters() {
+  const cities = unique(COMPETITIONS.map(c => c.city)).sort((a, b) => a.localeCompare(b, 'zh'));
+  const levels = ['国家级', '省级', '市级', '区级', '企业生态'].filter(l => COMPETITIONS.some(c => c.level === l));
+  const statuses = ['报名中', '进行中', '已截止', '已结束'].filter(s => COMPETITIONS.some(c => c.status === s));
+  const fill = (sel, arr) => arr.forEach(v => $(sel).insertAdjacentHTML('beforeend', `<option value="${esc(v)}">${esc(v)}</option>`));
+  fill('#eCity', cities); fill('#eLevel', levels); fill('#eStatus', statuses);
+  ['#eCity', '#eLevel', '#eStatus'].forEach(sel => $(sel).addEventListener('change', () => { competitionPage = 1; renderCompetitions(); }));
+  $('#eKeyword').addEventListener('input', () => { competitionPage = 1; renderCompetitions(); });
+  $('#btnResetCompetition').addEventListener('click', () => {
+    ['#eCity', '#eLevel', '#eStatus'].forEach(sel => $(sel).value = '');
+    $('#eKeyword').value = '';
+    competitionPage = 1;
+    renderCompetitions();
+  });
+}
+
 function renderEvents() {
-  $('#eventPane').innerHTML = EVENTS.map(e => `
-    <div class="card" style="cursor:default">
-      <div class="card-top"><div class="card-tags"><span class="tag orange">${esc(e.city)}</span></div><span class="status ${esc(e.status)}">${esc(e.status)}</span></div>
-      <h3>${esc(e.name)}</h3>
-      <p><b>主办：</b>${esc(e.organizer)}<br /><b>赛道：</b>${esc(e.tracks)}<br /><b>截止：</b>${esc(e.deadline)}</p>
-      <div class="card-highlight">🏆 ${esc(e.prizes)}</div>
-      <div class="card-meta"><a class="card-link" href="${esc(e.source)}" target="_blank" rel="noopener">查看官方信息 →</a></div>
+  initCompetitionFilters();
+  renderCompetitions();
+}
+
+function renderCompetitions() {
+  const city = $('#eCity').value, level = $('#eLevel').value, status = $('#eStatus').value;
+  const kw = $('#eKeyword').value.trim().toLowerCase();
+  competitionFiltered = COMPETITIONS.filter(c =>
+    (!city || c.city === city) && (!level || c.level === level) && (!status || c.status === status) &&
+    (!kw || [c.name, c.short, c.organizers.join(' '), c.tracks.join(' '), c.tags.join(' ')].join(' ').toLowerCase().includes(kw))
+  );
+  competitionFiltered.sort((a, b) =>
+    (COMPETITION_STATUS_ORDER[a.status] ?? 9) - (COMPETITION_STATUS_ORDER[b.status] ?? 9) || a.rank - b.rank
+  );
+  const total = competitionFiltered.length;
+  const pages = Math.max(1, Math.ceil(total / COMPETITION_PAGE_SIZE));
+  if (competitionPage > pages) competitionPage = pages;
+  const pageList = competitionFiltered.slice((competitionPage - 1) * COMPETITION_PAGE_SIZE, competitionPage * COMPETITION_PAGE_SIZE);
+
+  const ongoing = COMPETITIONS.filter(c => c.status === '报名中' || c.status === '进行中').length;
+  $('#competitionCount').textContent = COMPETITIONS.length;
+  $('#competitionEmpty').hidden = total > 0;
+  $('#eResultBar').innerHTML = `<div>共 <b>${total}</b> 场赛事 · 正在征集 <b>${ongoing}</b> 场 · 第 ${competitionPage}/${pages} 页</div>`;
+
+  $('#competitionList').innerHTML = pageList.map(c => `
+    <div class="card" data-id="${esc(c.id)}">
+      <div class="card-top">
+        <div class="card-tags"><span class="tag orange">${esc(c.city)}</span><span class="tag">${esc(c.level)}</span></div>
+        <span class="status ${esc(c.status)}">${esc(c.status)}</span>
+      </div>
+      <h3>${esc(c.short || c.name)}</h3>
+      <p><b>主办：</b>${esc(c.organizers.join(' / '))}<br /><b>赛道：</b>${esc(c.tracks.join(' / '))}</p>
+      <div class="card-highlight">🏆 ${esc(c.prize)}</div>
+      <div class="card-meta"><span>📅 截止 ${esc(c.deadline)} · ${esc(c.sourceName)}</span><span class="card-link">查看详情 →</span></div>
     </div>
   `).join('');
+  $$('#competitionList .card').forEach(el => el.addEventListener('click', () => openCompetition(el.dataset.id)));
+
+  if (pages <= 1) { $('#ePagination').innerHTML = ''; return; }
+  let html = `<button data-page="${competitionPage - 1}" ${competitionPage === 1 ? 'disabled' : ''}>‹ 上一页</button>`;
+  const nums = [];
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || Math.abs(i - competitionPage) <= 2) nums.push(i);
+    else if (nums[nums.length - 1] !== '…') nums.push('…');
+  }
+  nums.forEach(n => {
+    html += n === '…' ? `<button disabled>…</button>` : `<button data-page="${n}" class="${n === competitionPage ? 'active' : ''}">${n}</button>`;
+  });
+  html += `<button data-page="${competitionPage + 1}" ${competitionPage === pages ? 'disabled' : ''}>下一页 ›</button>`;
+  html += `<span class="page-info">共 ${pages} 页 / ${total} 场赛事</span>`;
+  $('#ePagination').innerHTML = html;
+  $$('#ePagination button[data-page]').forEach(b => b.addEventListener('click', () => {
+    competitionPage = Number(b.dataset.page); renderCompetitions();
+    $('#project').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+}
+
+function openCompetition(id) {
+  const c = COMPETITIONS.find(x => x.id === id);
+  if (!c) return;
+  $('#modalBody').innerHTML = `
+    <div class="modal-tags">
+      ${c.tags.map((t, i) => `<span class="tag ${['cyan', 'green', 'purple'][i % 3]}">${esc(t)}</span>`).join('')}
+      <span class="status ${esc(c.status)}">${esc(c.status)}</span>
+    </div>
+    <h2>${esc(c.name)}</h2>
+    <div class="highlight-box">📍 ${esc(c.city)} · ${esc(c.region)} · ${esc(c.level)} · 📅 报名截止 ${esc(c.deadline)}</div>
+    <div class="modal-section"><h4>主办 / 承办单位</h4><div class="content-box">${esc(c.organizers.join(' / '))}</div></div>
+    <div class="modal-section"><h4>赛事赛道</h4><p>${esc(c.tracks.join(' / '))}</p></div>
+    <div class="modal-section"><h4>奖项与奖金</h4><div class="content-box">${esc(c.prize)}</div></div>
+    <div class="modal-section"><h4>赛程安排</h4><p>${esc(c.schedule)}</p></div>
+    <div class="modal-section"><h4>参赛权益</h4><p>${esc(c.benefits)}</p></div>
+    <div class="source-box">
+      <div class="source-row"><span class="source-label">信息来源</span>${
+        c.sourceUrl && c.sourceUrl.startsWith('http')
+          ? `<a class="source-name" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceName)} <span class="source-ext">↗</span></a>`
+          : `<span class="source-name source-muted">${esc(c.sourceName || '未标注')}</span>`
+      }</div>
+      <div class="source-note">赛事信息以主办方官方最新公告为准</div>
+    </div>
+  `;
+  $('#modalBody').parentElement.classList.add('modal-wide');
+  $('#modalMask').hidden = false;
 }
 
 /* ---------- 7. 渲染：资讯 / 机会 ---------- */

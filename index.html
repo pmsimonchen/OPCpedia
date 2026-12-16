@@ -188,16 +188,40 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2 class="section-title">项目与赛事</h2>
-        <p class="section-desc">以赛促产 · 项目清单 · 需求清单 · 落地台账</p>
+        <h2 class="section-title">项目与赛事 <span class="title-count" id="competitionCount">0</span></h2>
+        <p class="section-desc">优质项目清单 · 全国 OPC 赛事库 · 多维筛选 · 来源可追溯 · 点击卡片查看详情</p>
       </div>
       <div class="segmented" id="projectTabs">
         <button class="seg active" data-seg="projects">优质项目</button>
-        <button class="seg" data-seg="events">赛事日历</button>
+        <button class="seg" data-seg="events">赛事库</button>
       </div>
     </div>
     <div id="projectPane" class="cards-grid"></div>
-    <div id="eventPane" class="cards-grid" hidden></div>
+    <div id="eventPane" hidden>
+      <div class="filterbar" id="competitionFilters">
+        <div class="filter-group">
+          <label>城市</label>
+          <select id="eCity"><option value="">全部城市</option></select>
+        </div>
+        <div class="filter-group">
+          <label>级别</label>
+          <select id="eLevel"><option value="">全部级别</option></select>
+        </div>
+        <div class="filter-group">
+          <label>状态</label>
+          <select id="eStatus"><option value="">全部状态</option></select>
+        </div>
+        <div class="filter-group search-inline">
+          <label>关键词（名称 / 主办方 / 赛道 / 标签）</label>
+          <input id="eKeyword" type="text" placeholder="如：AIGC、临港、奖金…" />
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btnResetCompetition">重置</button>
+      </div>
+      <div class="result-bar" id="eResultBar"></div>
+      <div class="cards-grid" id="competitionList"></div>
+      <div class="empty" id="competitionEmpty" hidden>没有符合条件的赛事，试试调整筛选条件。</div>
+      <div class="pagination" id="ePagination"></div>
+    </div>
   </div>
 </section>
 
@@ -305,6 +329,7 @@
 <script src="policies-data.js"></script>
 <script src="communities-data.js"></script>
 <script src="news-data.js"></script>
+<script src="competitions-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
