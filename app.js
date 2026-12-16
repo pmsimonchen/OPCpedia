@@ -132,6 +132,25 @@ function toast(msg) {
 
 function unique(arr) { return [...new Set(arr.filter(Boolean))]; }
 
+// 将混合格式日期（如「2026年上半年」「2026年8月上旬」「2026-12-11成文」）规范化为可比较的 YYYY-MM-DD
+function dateKey(p) {
+  const s = String(p.date || p.dateRaw || '');
+  let m = s.match(/(20\d{2})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m = s.match(/(20\d{2})年(\d{1,2})月(\d{1,2})日/);
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m = s.match(/(20\d{2})年(\d{1,2})月/);
+  if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-15`;
+  m = s.match(/(20\d{2})年上半年/);
+  if (m) return `${m[1]}-06-30`;
+  m = s.match(/(20\d{2})年下半年/);
+  if (m) return `${m[1]}-12-31`;
+  m = s.match(/(20\d{2})/);
+  if (m) return `${m[1]}-01-01`;
+  return '';
+}
+const byDateDesc = (a, b) => dateKey(b).localeCompare(dateKey(a));
+
 /* ---------- 3. 渲染：数据看板 / 城市 ---------- */
 function renderStats() {
   $('#stats').innerHTML = STATS.map(s => `
@@ -141,7 +160,7 @@ function renderStats() {
 
 function renderLatestPolicies() {
   const latest = [...POLICIES]
-    .sort((a,b) => (b.date||'').localeCompare(a.date||''))
+    .sort(byDateDesc)
     .slice(0, 6);
   $('#latestPolicyList').innerHTML = latest.map(p => {
     const regionText = [p.region, p.city].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ') || '全国';
@@ -244,9 +263,9 @@ function getFilteredPolicies() {
     return true;
   });
 
-  if (sort === 'amount') list.sort((a,b) => b.amountNum - a.amountNum || (b.date||'').localeCompare(a.date||''));
+  if (sort === 'amount') list.sort((a,b) => b.amountNum - a.amountNum || byDateDesc(a,b));
   else if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'zh'));
-  else list.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else list.sort(byDateDesc);
   return list;
 }
 
@@ -340,7 +359,7 @@ function openPolicy(id) {
         <div><span>文号</span><span class="docno">${esc(p.docNo || '—')}</span></div>
         <div><span>地区 / 层级</span><span>${esc(regionText)} · ${esc(p.level)}</span></div>
         <div><span>政策类型</span><span>${esc(p.type)}</span></div>
-        <div><span>条目编号</span><span>${esc(p.id)} / 173</span></div>
+        <div><span>条目编号</span><span>${esc(p.id)} / ${POLICIES.length}</span></div>
       </div>
     </div>
     <div class="modal-section"><h4>内容摘要</h4><p>${esc(p.summary)}</p></div>
