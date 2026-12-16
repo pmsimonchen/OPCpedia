@@ -73,6 +73,22 @@ const EVENTS = [
   { name: 'iCAN 2026 全国总决赛 · 北京亦庄 OPC 超级派', organizer: '北京经开区', tracks: 'AI 创新', deadline: '已结束', prizes: 'OPC 券 + 社区全周期孵化', status: '已结束', city: '北京', source: 'https://www.beijing.gov.cn/ywdt/gzdt/202612/t20261203_4965073.html' },
 ];
 
+// 真实资讯：来自 ima 知识库「OPC实验室」的 OPC 热点摘要周报
+const WEEKLY_NEWS = (window.NEWS_DATA || []).map(n => ({
+  id: n.id,
+  week: n.week || '',
+  date: n.date || n.orgDate || '',
+  period: n.period || '',
+  title: n.title || '',
+  overview: n.overview || '',
+  highlights: n.highlights || [],
+  dataPoints: n.dataPoints || [],
+  keywords: n.keywords || '',
+  sourceUrl: n.sourceUrl || '',
+  sourceName: n.sourceName || 'ima知识库·OPC实验室',
+  isWeekly: true
+}));
+
 const NEWS = [
   { date: '2026-12-08', type: '城市实践', title: '邯郸经开 π·OPC 生态服务平台完成 ICP 备案，成为河北首个独立运营 OPC 平台', desc: '整合算力、模型、数据、工具、订单、政策六大资源，首批发布 9 个政企 AI 场景订单总金额超 130 万元。', source: 'https://kjt.hebei.gov.cn/hebkj/xwzx15/sxkj/hd5/2026120815201433418/index.html' },
   { date: '2026-11-17', type: '政策速递', title: '工信部印发《国家中小企业公共服务示范平台（基地）基地类建设指引》', desc: '国家中小企业服务网同步更新政策字典，覆盖全国 28 万余条政策，支持政策 AI 智能解读与申报项目查询。', source: 'https://www.chinasme.cn/' },
@@ -254,8 +270,7 @@ function renderPolicies() {
   $('#resultBar').innerHTML = `
     <div>共检索到 <b>${total}</b> 条政策 · 第 ${policyPage}/${pages} 页
       ${activeFilters.length ? `<span class="result-chips">${activeFilters.map(f=>`<span>${esc(f)}</span>`).join('')}</span>` : ''}
-    </div>
-    <div style="color:#94a3b8">数据源：全国OPC政策大全（截至 2026-12-04）</div>`;
+    </div>`;
 
   $('#policyList').innerHTML = pageList.map(p => {
     const regionText = [p.region, p.city].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ') || '全国';
@@ -396,7 +411,7 @@ function renderCommunities() {
 
   $('#communityCount').textContent = total;
   $('#communityEmpty').hidden = total > 0;
-  $('#cResultBar').innerHTML = `<div>共找到 <b>${total}</b> 个 OPC 社区 · 第 ${communityPage}/${pages} 页</div><div style="color:#94a3b8">数据源：全国OPC社区大全（截至 2026-05-31）</div>`;
+  $('#cResultBar').innerHTML = `<div>共找到 <b>${total}</b> 个 OPC 社区 · 第 ${communityPage}/${pages} 页</div>`;
 
   const short = t => t.length > 92 ? t.slice(0, 92) + '…' : t;
   $('#communityList').innerHTML = pageList.map(c => `
@@ -491,8 +506,23 @@ function renderEvents() {
 
 /* ---------- 7. 渲染：资讯 / 机会 ---------- */
 function renderNews(type = 'all') {
-  const list = NEWS.filter(n => type === 'all' || n.type === type);
-  $('#newsList').innerHTML = list.map(n => {
+  const weeklyHtml = (type === 'all' || type === '热点周报') ? WEEKLY_NEWS.map((n, i) => {
+    const d = (n.date || '').split('-');
+    const dd = d.length === 3 ? d[2] : (d[0] || '');
+    const ym = d.length === 3 ? `${d[0]}-${d[1]}` : '';
+    return `<div class="news-item news-weekly" data-weekly="${esc(n.id)}">
+      <div class="news-date"><b>${esc(dd)}</b>${esc(ym)}</div>
+      <div class="news-main"><span class="tag purple">热点周报 ${esc(n.week)}</span>
+        <h3 style="margin-top:6px">${esc(n.title)}</h3>
+        <p>${esc(n.overview.length > 150 ? n.overview.slice(0, 150) + '…' : n.overview)}</p>
+        <div class="weekly-period">📅 ${esc(n.period)} · ${esc(n.highlights.length)} 个热点</div>
+      </div>
+      <div class="news-arrow" title="查看周报详情">›</div>
+    </div>`;
+  }).join('') : '';
+
+  const list = type === '热点周报' ? [] : NEWS.filter(n => type === 'all' || n.type === type);
+  const normalHtml = list.map(n => {
     const d = n.date.split('-');
     return `<div class="news-item">
       <div class="news-date"><b>${d[2]}</b>${d[0]}-${d[1]}</div>
@@ -501,6 +531,47 @@ function renderNews(type = 'all') {
       <a class="news-arrow" href="${esc(n.source)}" target="_blank" rel="noopener" title="查看原文">→</a>
     </div>`;
   }).join('');
+
+  $('#newsList').innerHTML = weeklyHtml + normalHtml;
+  $$('#newsList .news-weekly').forEach(el => el.addEventListener('click', () => openNews(el.dataset.weekly)));
+}
+
+function openNews(id) {
+  const n = WEEKLY_NEWS.find(x => x.id === id);
+  if (!n) return;
+  const hls = n.highlights.map(h => {
+    const src = (h.source || '').trim();
+    const links = src.match(/https?:\/\/[^\s]+/g) || [];
+    const srcHtml = links.length
+      ? links.map(u => `<a class="source-name" href="${esc(u)}" target="_blank" rel="noopener">来源链接 <span class="source-ext">↗</span></a>`).join(' ')
+      : (src ? `<span class="source-name source-muted">${esc(src)}</span>` : '');
+    return `<div class="hl-card">
+      <div class="hl-title">${esc(h.title || '')}</div>
+      ${h.tag ? `<div class="hl-tag">${esc(h.tag)}</div>` : ''}
+      ${h.summary ? `<div class="hl-summary">${esc(h.summary)}</div>` : ''}
+      ${srcHtml ? `<div class="hl-source">${srcHtml}</div>` : ''}
+    </div>`;
+  }).join('');
+  const dp = n.dataPoints.length ? `<div class="modal-section"><h4>本周数据速览</h4><div class="dp-grid">${n.dataPoints.map(x => `<div class="dp-item"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div></div>` : '';
+  $('#modalBody').innerHTML = `
+    <div class="modal-tags"><span class="tag purple">热点周报 ${esc(n.week)}</span><span class="status 正式">${esc(n.period)}</span></div>
+    <h2>${esc(n.title)}</h2>
+    <div class="highlight-box">📌 发布 ${esc(n.date)} · 覆盖 ${esc(n.period)}</div>
+    <div class="modal-section"><h4>本周概览</h4><div class="content-box">${esc(n.overview)}</div></div>
+    <div class="modal-section"><h4>热点速览（${n.highlights.length}）</h4><div class="hl-list">${hls || '<p>暂无热点条目</p>'}</div></div>
+    ${dp}
+    ${n.keywords ? `<div class="modal-section"><h4>关键词</h4><p class="kw-line">${esc(n.keywords)}</p></div>` : ''}
+    <div class="source-box">
+      <div class="source-row"><span class="source-label">资讯来源</span>${
+        n.sourceUrl && n.sourceUrl.startsWith('http')
+          ? `<a class="source-name" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">${esc(n.sourceName)} <span class="source-ext">↗</span></a>`
+          : `<span class="source-name source-muted">${esc(n.sourceName)}</span>`
+      }</div>
+      <div class="source-note">OPC 热点摘要周报由 ima 知识库「OPC实验室」整理，具体信息以官方发布为准</div>
+    </div>
+  `;
+  $('#modalBody').parentElement.classList.add('modal-wide');
+  $('#modalMask').hidden = false;
 }
 
 function renderOpportunities() {
@@ -591,7 +662,6 @@ function bindEvents() {
   }));
   $('#menuToggle').addEventListener('click', () => $('#mainNav').classList.toggle('open'));
   $('#btnLogin').addEventListener('click', () => toast('演示原型：账号体系将在 V1 版本开放'));
-  $('#btnExportPolicy').addEventListener('click', exportPolicyCsv);
   $('#btnAllPolicy').addEventListener('click', () => {
     $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#policy'));
     $('#policy').scrollIntoView({ behavior: 'smooth' });
