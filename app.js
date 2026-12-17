@@ -103,6 +103,8 @@ const NEWS = [
   { date: '2026-06-22', type: '城市实践', title: '昌平"全生态陪伴式创业"让 OPC 超级个体不再孤军奋战', desc: '组建导师团、发布央企需求清单、以揭榜挂帅和场景券匹配项目订单，设 OPC 种子赛道。', source: 'https://caijing.chinadaily.com.cn/a/202606/22/WS6a38fc8ca310d709c2fb96ba.html' },
   { date: '2026-05-20', type: '政策速递', title: '海南出台支持人工智能 OPC 创新发展若干措施，6 月 20 日起施行', desc: '构建"一核两极、多点联动"格局，每年遴选 1—3 个优质社区给予最高 800 万元奖励。', source: 'https://www.opcchina.ai/?page_id=4025&user=1' },
   { date: '2026-03-23', type: '政策速递', title: '成都拟出台 13 条 OPC 硬核政策，累计补贴最高 2500 万元', desc: '算力券每年最高 500 万元、模型券最高 100 万元，先行布局 10 家以上高水平 OPC 社区。', source: 'https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS69c267b7a310942cc49a4b8f.html' },
+  // 官方媒体报道新闻（浏览器直载，按日期倒序）
+  ...(window.NEWS_MEDIA_DATA || []).map(n => ({ ...n, isMedia: true })),
 ];
 
 const OPPORTUNITIES = [
@@ -641,6 +643,7 @@ function renderNews(type = 'all') {
     return `<div class="news-item">
       <div class="news-date"><b>${d[2]}</b>${d[0]}-${d[1]}</div>
       <div class="news-main"><span class="tag ${n.type === '政策速递' ? '' : 'cyan'}">${esc(n.type)}</span>
+        ${n.isMedia && n.media ? `<span class="tag media-tag" title="官方媒体报道">${esc(n.media)}</span>` : ''}
         <h3 style="margin-top:6px">${esc(n.title)}</h3><p>${esc(n.desc)}</p></div>
       <a class="news-arrow" href="${esc(n.source)}" target="_blank" rel="noopener" title="查看原文">→</a>
     </div>`;
