@@ -492,12 +492,6 @@ function openCommunity(id) {
           : `<span class="source-name source-muted">暂未收录原始链接</span>`
       }</div>
       ${c.sourceUrlNote ? `<div class="source-note">${esc(c.sourceUrlNote)}</div>` : ''}
-      <div class="source-row source-row-sub"><span class="source-label">汇编来源</span>${
-        c.source && c.source.startsWith('http')
-          ? `<a class="source-name source-name-sub" href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.sourceName)} <span class="source-ext">↗</span></a>`
-          : `<span class="source-name source-muted">${esc(c.sourceName || '未标注')}</span>`
-      }</div>
-      <div class="source-note">${esc(c.sourceNote || '入驻条件以官方最新公告为准')}</div>
     </div>
   `;
   $('#modalBody').parentElement.classList.add('modal-wide');
