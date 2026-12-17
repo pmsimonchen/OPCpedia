@@ -432,6 +432,7 @@ function renderCommunities() {
   const pageList = communityFiltered.slice((communityPage - 1) * COMMUNITY_PAGE_SIZE, communityPage * COMMUNITY_PAGE_SIZE);
 
   $('#communityCount').textContent = total;
+  const descEl = $('#communityCountDesc'); if (descEl) descEl.textContent = COMMUNITIES.length;
   $('#communityEmpty').hidden = total > 0;
   $('#cResultBar').innerHTML = `<div>共找到 <b>${total}</b> 个 OPC 社区 · 第 ${communityPage}/${pages} 页</div>`;
 
