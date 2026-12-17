@@ -43,6 +43,8 @@ button{cursor:pointer}
 }
 .brand-text{font-weight:700;font-size:16px;line-height:1.1}
 .brand-text small{display:block;font-size:8px;letter-spacing:2px;color:#7dd3fc;font-weight:500;margin-top:3px}
+.brand-logo{height:46px;width:auto;display:block;max-width:100%}
+.brand-logo-sm{height:40px;width:auto;display:none;max-width:100%}
 .nav{display:flex;gap:4px;align-items:center}
 .nav-link{
   color:#cbd5e1;font-size:14px;padding:8px 13px;border-radius:8px;transition:.2s;white-space:nowrap;
@@ -260,8 +262,9 @@ button{cursor:pointer}
 /* ============ 页脚 ============ */
 .footer{background:var(--navy);color:#cbd5e1;padding:44px 0 34px}
 .footer-inner{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
-.footer-brand{display:flex;gap:12px;align-items:center;color:#fff}
-.footer-brand p{font-size:12px;color:#64748b;margin-top:2px}
+.footer-brand{color:#fff}
+.footer-brand .brand-logo{height:48px;margin-bottom:8px}
+.footer-brand p.footer-brand-slogan{font-size:12px;color:#64748b;margin-top:2px}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
 .footer-links a:hover{color:#7dd3fc}
 .footer-note{width:100%;font-size:11px;color:#64748b;line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
@@ -363,7 +366,8 @@ button{cursor:pointer}
 }
 @media(max-width:640px){
   .wrap{padding:0 16px}
-  .brand-text small{display:none}
+  .brand-logo{display:none}
+  .brand-logo-sm{display:block}
   .nav-actions .btn-ghost{display:none}
   .hero{padding:52px 0 64px}
   .stats{grid-template-columns:repeat(2,1fr);gap:8px}

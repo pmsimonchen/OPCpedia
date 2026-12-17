@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="OPC百科 图标">
+  <title>OPC百科 · 星轨一人</title>
+  <defs>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="markBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12294a"/>
+      <stop offset="1" stop-color="#0b1b34"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#markBg)"/>
+  <circle cx="64" cy="64" r="51" fill="none" stroke="url(#markGrad)" stroke-width="3"/>
+  <ellipse cx="64" cy="64" rx="53" ry="19" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity=".55" transform="rotate(-28 64 64)"/>
+  <circle cx="64" cy="50" r="11" fill="#ffffff"/>
+  <path d="M42 88c0-13.5 9.8-23 22-23s22 9.5 22 23z" fill="url(#markGrad)"/>
+  <circle cx="21" cy="43" r="4.5" fill="#67e8f9"/>
+  <circle cx="106" cy="86" r="5.5" fill="#7dd3fc"/>
+</svg>
