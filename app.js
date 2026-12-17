@@ -156,6 +156,8 @@ function renderStats() {
   $('#stats').innerHTML = STATS.map(s => `
     <div class="stat"><div class="stat-num">${s.num}<small>${s.unit}</small></div><div class="stat-label">${s.label}</div></div>
   `).join('');
+  const h = $('#policyCountDescHome'); if (h) h.textContent = POLICIES.length;
+  const a = $('#policyCountDescAll'); if (a) a.textContent = POLICIES.length;
 }
 
 function renderLatestPolicies() {
