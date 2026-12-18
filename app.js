@@ -673,14 +673,6 @@ function openNews(id) {
     <div class="modal-section"><h4>热点速览（${n.highlights.length}）</h4><div class="hl-list">${hls || '<p>暂无热点条目</p>'}</div></div>
     ${dp}
     ${n.keywords ? `<div class="modal-section"><h4>关键词</h4><p class="kw-line">${esc(n.keywords)}</p></div>` : ''}
-    <div class="source-box">
-      <div class="source-row"><span class="source-label">资讯来源</span>${
-        n.sourceUrl && n.sourceUrl.startsWith('http')
-          ? `<a class="source-name" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">${esc(n.sourceName)} <span class="source-ext">↗</span></a>`
-          : `<span class="source-name source-muted">${esc(n.sourceName)}</span>`
-      }</div>
-      <div class="source-note">OPC 热点摘要周报由 ima 知识库「OPC实验室」整理，具体信息以官方发布为准</div>
-    </div>
   `;
   $('#modalBody').parentElement.classList.add('modal-wide');
   $('#modalMask').hidden = false;
