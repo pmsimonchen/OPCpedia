@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 132" width="560" height="132" role="img" aria-label="OPCpedia OPC百科">
-  <title>OPCpedia · OPC百科</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 132" width="580" height="132" role="img" aria-label="OPCpedia 一人公司百科">
+  <title>OPCpedia 一人公司百科</title>
   <defs>
     <linearGradient id="fGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#60a5fa"/>
@@ -11,8 +11,9 @@
   <circle cx="54" cy="66" r="33" fill="none" stroke="url(#fGrad)" stroke-width="9" stroke-dasharray="188 20" transform="rotate(-52 54 66)" stroke-linecap="round"/>
   <circle cx="54" cy="55" r="7" fill="#ffffff"/>
   <path d="M40 82 a14 14 0 0 1 28 0" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-  <!-- 英文主字标 -->
-  <text x="124" y="76" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="58" fill="url(#fGrad)" letter-spacing="-2">OPCpedia</text>
-  <!-- 中文副标 -->
-  <text x="126" y="102" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#94a3b8" letter-spacing="2">OPC百科 · 一人公司的信息聚合平台</text>
+  <!-- 主字标：英文大字 + 中文 -->
+  <text x="124" y="74" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="52" fill="url(#fGrad)" letter-spacing="-1">OPCpedia</text>
+  <text x="376" y="74" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="30" fill="url(#fGrad)" letter-spacing="1">一人公司百科</text>
+  <!-- 副标 -->
+  <text x="126" y="102" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#94a3b8" letter-spacing="0.5">全国一人公司政策、基地、资讯、赛事信息综合平台</text>
 </svg>
