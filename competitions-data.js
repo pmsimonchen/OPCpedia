@@ -1,4 +1,4 @@
-/* 全国 OPC 赛事数据 · 共 26 场 · 来源见各条 sourceUrl */
+/* 全国 OPC 赛事数据 · 共 43 场 · 来源见各条 sourceUrl */
 window.COMPETITIONS_DATA = [
   {
     "id": "opc-shanghai-super-2027",
@@ -772,5 +772,535 @@ window.COMPETITIONS_DATA = [
     "sourceUrl": "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/fuwu/lqfw/gggs/202611/t20261130_4960113.html",
     "sourceName": "首都之窗",
     "rank": 26
+  },
+  {
+    "id": "opc3-global-s2",
+    "name": "2026 全球超级个体（OPC 3.0）创新创业大赛（第二赛季）",
+    "short": "全球 OPC 3.0 创新创业大赛",
+    "city": "全国",
+    "region": "长沙启动 / 线上",
+    "level": "国家级",
+    "organizers": [
+      "全球超级个体创新创业大赛组委会",
+      "GEC Academy"
+    ],
+    "tracks": [
+      "自由赛道",
+      "企业赛道·Bounty（企业真题）"
+    ],
+    "prize": "一等奖现金 10000 元；公益赛事、报名免费；优秀项目对接企业命题/投资/孵化资源",
+    "deadline": "2026-11-30（报名）/ 2026-12-20（作品提交）",
+    "status": "进行中",
+    "schedule": "10-10 长沙启动；11-30 报名截止；12-20 作品提交截止；2027-01-09~10 线上复赛；2027-02 月末线下总决赛",
+    "benefits": "14 周岁即可报名，个人/1-5 人团队均可；对接企业 Bounty 商单、实习与合作机会",
+    "tags": [
+      "OPC3.0",
+      "公益免费",
+      "企业命题",
+      "全球征集"
+    ],
+    "sourceUrl": "http://opc.gecacademy.cn/",
+    "sourceName": "大赛官网",
+    "rank": 27
+  },
+  {
+    "id": "xirang-cup-aiopc-2026",
+    "name": "2026「息壤杯」全国人工智能 OPC 创新大赛",
+    "short": "息壤杯全国 AI OPC 创新大赛",
+    "city": "全国",
+    "region": "线上 / 智云 Store",
+    "level": "企业生态",
+    "organizers": [
+      "中国电信集团有限公司"
+    ],
+    "tracks": [
+      "5G+AI 智能制造",
+      "惠民产品创新"
+    ],
+    "prize": "奖金激励、荣誉证书、定制奖杯、专项推广资源及投资评估机会",
+    "deadline": "2026-07（启动报名，赛程至 11 月初）",
+    "status": "已结束",
+    "schedule": "7 月启动报名；8 月预赛；9 月复赛；11 月初决赛及颁奖",
+    "benefits": "依托息壤算力平台与 TokenHub 融合服务平台，开放模型与工具选择",
+    "tags": [
+      "中国电信",
+      "息壤算力",
+      "全国征集",
+      "两大赛道"
+    ],
+    "sourceUrl": "http://www.js.xinhuanet.com/20260717/59d330ba6357464babb402e9c1907680/c.html",
+    "sourceName": "新华网江苏频道",
+    "rank": 28
+  },
+  {
+    "id": "suchuang-opc-jiangsu-2026",
+    "name": "首届「苏创助跑」人工智能 OPC 人才创新创业大赛",
+    "short": "苏创助跑 OPC 创新创业大赛",
+    "city": "江苏",
+    "region": "省级（淮安 / 连云港等赛区）",
+    "level": "省级",
+    "organizers": [
+      "江苏省人力资源和社会保障厅（指导）",
+      "各设区市人社部门"
+    ],
+    "tracks": [
+      "科技成果+创业",
+      "产业发展+创业",
+      "职业技能+创业",
+      "民生需求+创业",
+      "创新类赛道"
+    ],
+    "prize": "省级总决赛奖项及孵化赋能，晋级国赛机会",
+    "deadline": "2026-11-05（报名截止）",
+    "status": "已结束",
+    "schedule": "报名截至 11-05；各市选拔赛 11-15 前；江苏省总决赛 11-23~24",
+    "benefits": "\"4+1\" 赛制，资金、资源与孵化全链条支持，优先落地江苏",
+    "tags": [
+      "省级赛事",
+      "4+1赛制",
+      "江苏",
+      "设区市选拔"
+    ],
+    "sourceUrl": "http://rsj.huaian.gov.cn/col/3932_871247/art/17907840/17933257348393NZyiFxF.html",
+    "sourceName": "淮安市人力资源和社会保障网",
+    "rank": 29
+  },
+  {
+    "id": "rizhao-aiopc-2026",
+    "name": "「创赢日照·智启未来」日照市首届人工智能+OPC 创新创业大赛",
+    "short": "日照首届人工智能+OPC 大赛",
+    "city": "日照",
+    "region": "东港区",
+    "level": "市级",
+    "organizers": [
+      "日照市人力资源和社会保障局",
+      "日照市大数据局"
+    ],
+    "tracks": [
+      "人工智能+OPC 创新创业"
+    ],
+    "prize": "分赛道现场路演评选各奖项，配套创业担保贷款、一次性创业补贴、创业陪跑",
+    "deadline": "2026-09-30（报名截止）",
+    "status": "已结束",
+    "schedule": "报名截至 9-30；线上初审 10-15 前；选拔赛 10-30 前；半决赛 11-09 前；决赛 11-20 前",
+    "benefits": "决赛同步举办日照人力资源服务产业园 OPC 主题创业社区项目入驻仪式",
+    "tags": [
+      "日照",
+      "人工智能+OPC",
+      "创业扶持",
+      "5+6路演"
+    ],
+    "sourceUrl": "http://dsjfzj.rizhao.gov.cn/art/2026/9/1/art_81291_10303871.html",
+    "sourceName": "日照市大数据局",
+    "rank": 30
+  },
+  {
+    "id": "itec2026-opc-chaoyang",
+    "name": "ITEC2026 OPC 超级个体创新赛",
+    "short": "ITEC2026 OPC 超级个体创新赛",
+    "city": "北京",
+    "region": "朝阳区",
+    "level": "区级",
+    "organizers": [
+      "朝阳区人才工作局",
+      "中关村朝阳园管委会（区科信局）",
+      "朝阳区委网信办"
+    ],
+    "tracks": [
+      "专业组（路演）",
+      "黑客松组（挑战组）"
+    ],
+    "prize": "专业组/黑客松组一、二、三等奖；ITEC 特别奖「未来之星」最小获奖者 13 岁",
+    "deadline": "2026-09（9-19 决赛）",
+    "status": "已结束",
+    "schedule": "第十四届朝阳国际人才创业大会特色赛事；598 个项目报名；9-19 决赛，30 家 OPC + 25 支黑客松队伍现场角逐",
+    "benefits": "黑客松采用「AI 评审官+真人评委」双轨评分；发布「AI 办公·数字员工 TOP50」榜单与大模型生态服务站集群",
+    "tags": [
+      "ITEC2026",
+      "朝阳",
+      "AI评审官",
+      "未来之星"
+    ],
+    "sourceUrl": "https://news.sciencenet.cn/htmlnews/2026/9/571908.shtm",
+    "sourceName": "科学网·中国科学报",
+    "rank": 31
+  },
+  {
+    "id": "itec2026-opc-supernova",
+    "name": "AI 超新星黑客松·ITEC2026 OPC 挑战赛暨 WaytoAGI OPC 项目路演",
+    "short": "AI 超新星黑客松·ITEC2026 OPC 挑战赛",
+    "city": "北京",
+    "region": "第一届全球 OPC 共创节",
+    "level": "市级",
+    "organizers": [
+      "WaytoAGI",
+      "Datawhale",
+      "红杉中国",
+      "奇绩创坛"
+    ],
+    "tracks": [
+      "AI 开发工具",
+      "企业智能应用",
+      "硬件机器人",
+      "AIGC 内容创作"
+    ],
+    "prize": "一等奖 1 名、二等奖 2 名、三等奖 7 名，另设优胜奖 30 名共享总奖金池",
+    "deadline": "2026-06（全球数字经济大会期间）",
+    "status": "已结束",
+    "schedule": "2026 全球数字经济大会·第一届全球 OPC 共创节核心赛事；40 个项目晋级总决赛路演，10 支争夺冠军",
+    "benefits": "获奖项目可直通 10 月底 ITEC2026 全球总决赛，享朝阳产业政策、孵化空间、奖投贷联动金融服务",
+    "tags": [
+      "全球数字经济大会",
+      "WaytoAGI",
+      "黑客松",
+      "创投评审"
+    ],
+    "sourceUrl": "https://www.bjdj.gov.cn/article/3000211596.html",
+    "sourceName": "北京组工",
+    "rank": 32
+  },
+  {
+    "id": "opc-hackathon-final-hainan-2026",
+    "name": "OPC 创新黑客松 2026 全国总决赛",
+    "short": "OPC 创新黑客松全国总决赛",
+    "city": "海口",
+    "region": "美兰区·海南数据谷",
+    "level": "企业生态",
+    "organizers": [
+      "OPC 圈（opcquan.com）",
+      "海南数据谷"
+    ],
+    "tracks": [
+      "现场命题黑客松 + 成果路演",
+      "园区招商 / 模型接入 / 办公提效 / 便利补货等真实命题"
+    ],
+    "prize": "金奖 15000 元、银奖 8000 元、铜奖 3000 元及最佳创意/传播/商业潜力等单项奖",
+    "deadline": "2026-12-06（决赛）",
+    "status": "已结束",
+    "schedule": "系列赛先后落地杭州、上海、昆明、海口；12-05 发布命题当日开发，12-06 并行路演评审颁奖，30 支团队参赛",
+    "benefits": "海南数据谷 OPC 社区 2.3 万㎡专属空间、已引入 70+ OPC 企业；投资机构现场对接优质项目",
+    "tags": [
+      "OPC圈",
+      "全国总决赛",
+      "现场命题",
+      "自贸港"
+    ],
+    "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI0NjI2MTE0OA==&mid=2650183594&idx=1&sn=9098fb1c9b0dfe61c98e70e81202b418",
+    "sourceName": "海南数据谷",
+    "rank": 33
+  },
+  {
+    "id": "chuangzai-qingdao-opc-2026",
+    "name": "2026「创·在青岛」创业大赛 OPC 挑战赛",
+    "short": "创在青岛 OPC 挑战赛",
+    "city": "青岛",
+    "region": "市级",
+    "level": "市级",
+    "organizers": [
+      "青岛市人力资源和社会保障局",
+      "青岛市科技局",
+      "青岛市工信局等 11 部门"
+    ],
+    "tracks": [
+      "单人+AI 新型创业模式",
+      "不限学历、不限产业领域"
+    ],
+    "prize": "赛事奖金激励，优胜项目可进驻 OPC 创业服务驿站",
+    "deadline": "2026-06 至 2026-07（比赛期）",
+    "status": "已结束",
+    "schedule": "2026「创·在青岛」四大特色赛事之一；4 月中旬启动报名，6 月底前完成比赛",
+    "benefits": "OPC 创业服务驿站最长 3 年免费共享办公、一对一导师问诊、产业资源对接、创业管家服务",
+    "tags": [
+      "青岛",
+      "北方OPC先行示范城",
+      "创业驿站",
+      "45岁以下"
+    ],
+    "sourceUrl": "https://hrss.qingdao.gov.cn/cy/activity/featuredDynamicDetail.html?id=9c0809732ed548ee9f9f0a34cf623cea&raceDict=03991c718df5c28eeca8ccc793bcda15",
+    "sourceName": "青岛市人力资源和社会保障局",
+    "rank": 34
+  },
+  {
+    "id": "tianjin-binhai-opc-2026",
+    "name": "「单人成军·智创高新」天津滨海新区首届 OPC 创新应用挑战赛",
+    "short": "天津滨海首届 OPC 创新应用挑战赛",
+    "city": "天津",
+    "region": "滨海高新区",
+    "level": "区级",
+    "organizers": [
+      "滨海高新区群团工作部",
+      "滨海高新区党建工作部",
+      "创客星 OPC 创新社区",
+      "浦发银行天津分行"
+    ],
+    "tracks": [
+      "AIGC 破圈（短视频创意）",
+      "AI Coding 硬核"
+    ],
+    "prize": "专项赛道奖项，对接制造业真实需求与产业平台资源",
+    "deadline": "2026-11-19（作品征集截止）",
+    "status": "已结束",
+    "schedule": "征集 10-19~11-19；初审 11-20~26；决赛路演暨颁奖 11-27",
+    "benefits": "搭建「超级个体—制造业实体—产业平台」供需对接桥梁，联动智能制造装备协会等",
+    "tags": [
+      "天津滨海",
+      "AIGC",
+      "AI Coding",
+      "制造业需求"
+    ],
+    "sourceUrl": "https://www.163.com/dy/article/L94NE9ON05346GQF.html",
+    "sourceName": "网易（天津滨海高新区）",
+    "rank": 35
+  },
+  {
+    "id": "chuangke-qingdao-mayor-opc-2026",
+    "name": "2026「创客中国」青岛赛区·第十二届「市长杯」·首届 OPC 创客赛",
+    "short": "青岛市长杯首届 OPC 创客赛",
+    "city": "青岛",
+    "region": "市级",
+    "level": "市级",
+    "organizers": [
+      "青岛市民营经济发展局",
+      "青岛市财政局",
+      "青岛市教育局",
+      "青岛市工信局等"
+    ],
+    "tracks": [
+      "常规组",
+      "OPC 组",
+      "OPC 赛题组（餐饮/服装/外贸/财税）"
+    ],
+    "prize": "市长杯赛事奖项与孵化支持（以官方公告为准）",
+    "deadline": "以官方公告为准",
+    "status": "进行中",
+    "schedule": "报名通道已开启，开展巡回宣讲、赛前辅导、路演选拔、赛后培育一体化服务",
+    "benefits": "「燃创 OPC」公益宣讲、高校巡回精准滴灌，入校入园入企联动创业指导",
+    "tags": [
+      "创客中国",
+      "市长杯",
+      "OPC赛题组",
+      "青岛"
+    ],
+    "sourceUrl": "https://www.qdopenu.cn/info/1011/99621.htm",
+    "sourceName": "青岛开放大学（青岛创业大学）",
+    "rank": 36
+  },
+  {
+    "id": "yancheng-opc-green-2026",
+    "name": "2026 年「OPC 绿色创想家」全球青年创新创业挑战赛",
+    "short": "OPC 绿色创想家全球挑战赛",
+    "city": "盐城",
+    "region": "盐南高新区",
+    "level": "区级",
+    "organizers": [
+      "盐城盐南高新区"
+    ],
+    "tracks": [
+      "绿色低碳",
+      "数智融合（覆盖 AI 应用、工业设计、跨境电商、影视短剧、专业服务）"
+    ],
+    "prize": "金奖 1 名、银奖 3 名、铜奖 6 名及四大单项奖；落地项目最高百万级资金支持",
+    "deadline": "2026-07-10（报名截止）",
+    "status": "已结束",
+    "schedule": "计划招募 200+ 团队、海外项目 30+；全国巡回推介、概念验证直通车、初评 40 队晋级复赛、复赛+决赛",
+    "benefits": "赛事+文旅+招才模式；免费算力/数据/Token 券、办公场地网络水电免费、人才公寓租金减免",
+    "tags": [
+      "盐城",
+      "全球征集",
+      "绿色低碳",
+      "赛事+文旅+招才"
+    ],
+    "sourceUrl": "http://js.people.cn/n2/2026/0612/c360301-41608865.html",
+    "sourceName": "人民网江苏频道",
+    "rank": 37
+  },
+  {
+    "id": "lianyungang-anfang-opc-2026",
+    "name": "2026 连云港市连云区安防产业 OPC 创新创业大赛",
+    "short": "连云区安防产业 OPC 创新创业大赛",
+    "city": "连云港",
+    "region": "连云区·丝路安防港",
+    "level": "区级",
+    "organizers": [
+      "中共连云区委",
+      "连云区人民政府"
+    ],
+    "tracks": [
+      "安防智能硬件",
+      "警用装备",
+      "无人机及反制",
+      "安防机器人",
+      "低空/海洋安防",
+      "安防数字平台"
+    ],
+    "prize": "一等奖 2 万元、二等奖各 1 万元、三等奖各 0.5 万元；奖励 Tokens 与创业空间免费使用权",
+    "deadline": "2026-10-12（报名截止）",
+    "status": "已结束",
+    "schedule": "9-09 启动报名，10-12 截止；资格审核、初选评审；决赛暨颁奖 11 月上旬在丝路安防港举行",
+    "benefits": "获奖项目落地连云区给予 1 万元模型额度；符合省重点人才工程额外 5 万元资助；算力券、产业配套",
+    "tags": [
+      "连云港",
+      "安防产业",
+      "丝路安防港",
+      "垂直赛道"
+    ],
+    "sourceUrl": "http://www.js.xinhuanet.com/20260909/dedc92cc35304198a25aa88f5401db0f/c.html",
+    "sourceName": "新华网江苏频道",
+    "rank": 38
+  },
+  {
+    "id": "xiangjiang-lobster-opc-2026",
+    "name": "湘江国际「龙虾杯」OPC 创新创业大赛",
+    "short": "湘江国际龙虾杯 OPC 大赛",
+    "city": "长沙",
+    "region": "湘江新区",
+    "level": "市级",
+    "organizers": [
+      "湖南省工业和信息化厅（指导）",
+      "湘江大成企业研究院",
+      "湖南省电子信息协会",
+      "欧中人工智能协会"
+    ],
+    "tracks": [
+      "高校虾（高校在校生及毕业 3 年内）",
+      "职创虾（职业创业者）"
+    ],
+    "prize": "专项赛事奖金；获奖项目可申领算力券，入驻长沙经开区、望城海归小镇、马栏山视频文创园",
+    "deadline": "2026-05-30（报名截止）",
+    "status": "已结束",
+    "schedule": "4-29 启动，5-30 报名截止，6 月下旬总决赛，7-31 颁奖典礼",
+    "benefits": "「养虾十条」专属赋能：研发费用加计扣除、产学研补贴、算力券，「资金+算力+载体+培育」全链条",
+    "tags": [
+      "长沙",
+      "龙虾杯",
+      "OpenClaw智能体",
+      "养虾十条"
+    ],
+    "sourceUrl": "https://baike.baidu.com/item/%E6%B9%98%E6%B1%9F%E5%9B%BD%E9%99%85%E9%BE%99%E8%99%BE%E6%9D%AFOP C%E5%88%9B%E6%96%B0%E5%88%9B%E4%B8%9A%E5%A4%A7%E8%B5%9B/67713060",
+    "sourceName": "百度百科",
+    "rank": 39
+  },
+  {
+    "id": "wuzhen-opc-2026",
+    "name": "2026「直通乌镇」全球互联网大赛 OPC 特色赛",
+    "short": "直通乌镇 OPC 特色赛",
+    "city": "杭州",
+    "region": "杭州国际博览中心（乌镇峰会配套）",
+    "level": "国家级",
+    "organizers": [
+      "世界互联网大会组委会",
+      "直通乌镇全球互联网大赛组委会"
+    ],
+    "tracks": [
+      "AI 内容创作",
+      "商业运营",
+      "数字服务",
+      "AI+行业应用"
+    ],
+    "prize": "百亿量级 Token 资源奖励给胜出项目",
+    "deadline": "2026-10-29（开赛）",
+    "status": "已结束",
+    "schedule": "2026 世界互联网大会乌镇峰会首次开设 OPC 赛道；10-29 开赛，12 个创业项目同台比拼",
+    "benefits": "直通乌镇平台展示、产业对接；面向极简团队/一人公司，不分年龄同台竞技",
+    "tags": [
+      "世界互联网大会",
+      "乌镇峰会",
+      "Token奖励",
+      "首次开设"
+    ],
+    "sourceUrl": "http://news.cnnb.com.cn/system/2026/10/29/030829997.shtml",
+    "sourceName": "中国宁波网",
+    "rank": 40
+  },
+  {
+    "id": "sensetime-raccoon-opc-2026",
+    "name": "商汤小浣熊 OPC 能力挑战赛",
+    "short": "商汤小浣熊 OPC 能力挑战赛",
+    "city": "杭州",
+    "region": "西湖区·中国云谷",
+    "level": "企业生态",
+    "organizers": [
+      "商汤科技",
+      "Datawhale"
+    ],
+    "tracks": [
+      "新手出道赛",
+      "高手挑战赛"
+    ],
+    "prize": "金奖 1 项、银奖 3 项、铜奖 6 项及创意先锋/效率封神/最佳落地三大专项奖；OPC Founder L6 能力认证",
+    "deadline": "2026-07-11（全国总决赛）",
+    "status": "已结束",
+    "schedule": "5 月启动；超 2 万人报名、参与超 67 万；8000+ 作品，20 支队伍晋级 7-11 全国总决赛",
+    "benefits": "聚焦「一人全栈能力」（One Person Capability），发布 OPC 能力认证体系，落地杭州云谷中心",
+    "tags": [
+      "商汤科技",
+      "Datawhale",
+      "一人全栈",
+      "能力认证"
+    ],
+    "sourceUrl": "https://tidenews.com.cn/news.html?id=3498963",
+    "sourceName": "潮新闻",
+    "rank": 41
+  },
+  {
+    "id": "waic-opc-south-china-2026",
+    "name": "2026 WAIC·OPC 独立先锋挑战赛华南赛区",
+    "short": "WAIC OPC 独立先锋挑战赛华南赛区",
+    "city": "深圳",
+    "region": "龙岗区",
+    "level": "区级",
+    "organizers": [
+      "深圳市龙岗区数据有限公司",
+      "WAIC Future Tech"
+    ],
+    "tracks": [
+      "AI 产品从创意到落地（原创/开源/个体）"
+    ],
+    "prize": "总价值超百万礼包：百万奖金池、免费算力券+开发者板卡、WAIC 现场 6㎡ 展位、顶级 VC 1V1 对接",
+    "deadline": "2026-07（上海 WAIC 全球总决赛）",
+    "status": "已结束",
+    "schedule": "4 月线上闪电战（全球 200 强）；5 月城市嘉年华（深圳龙岗赛区复赛）；7 月全国 10 强齐聚上海 WAIC 总决赛",
+    "benefits": "无需完整团队、无需长篇 BP，仅需 Demo 即可报名；落地龙岗「ALL in AI」政策红利",
+    "tags": [
+      "WAIC",
+      "华南赛区",
+      "深圳龙岗",
+      "独立先锋"
+    ],
+    "sourceUrl": "https://dutenews.com/n/article/10598211",
+    "sourceName": "读特新闻",
+    "rank": 42
+  },
+  {
+    "id": "fengtai-industrial-agent-opc-2026",
+    "name": "第十五届中国创新创业大赛工业智能体专业赛·OPC 组（丰台）",
+    "short": "创新创业大赛工业智能体专业赛 OPC 组",
+    "city": "北京",
+    "region": "丰台区",
+    "level": "国家级",
+    "organizers": [
+      "工业和信息化部火炬中心（指导）",
+      "北京市丰台区",
+      "憨猴科技集团（协办）"
+    ],
+    "tracks": [
+      "工业智能体",
+      "高校组",
+      "OPC 组"
+    ],
+    "prize": "一等奖 2 名各 10 万元、二等奖 4 名各 5 万元、三等奖 6 名各 3 万元及优秀奖",
+    "deadline": "2026-10-31（报名截止）",
+    "status": "已结束",
+    "schedule": "报名 8 月至 10-31；11 月下旬线上初赛；决赛落地丰台区「现场路演+答辩」",
+    "benefits": "配套专项算力资源，提供混合算力及百亿级 Token，投放 150 份算力券（每份价值 300 元）",
+    "tags": [
+      "中国创新创业大赛",
+      "丰台",
+      "工业智能体",
+      "算力券"
+    ],
+    "sourceUrl": "https://www.bjft.gov.cn/fengtaishibao/resfile/2026-08-24/03/ftb-20260824-003.pdf",
+    "sourceName": "北京丰台时报",
+    "rank": 43
   }
 ];
