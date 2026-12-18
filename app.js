@@ -765,7 +765,6 @@ function bindEvents() {
     $('#mainNav').classList.remove('open');
   }));
   $('#menuToggle').addEventListener('click', () => $('#mainNav').classList.toggle('open'));
-  $('#btnLogin').addEventListener('click', () => toast('演示原型：账号体系将在 V1 版本开放'));
   $('#btnAllPolicy').addEventListener('click', () => {
     $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#policy'));
     $('#policy').scrollIntoView({ behavior: 'smooth' });
