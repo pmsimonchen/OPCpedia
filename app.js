@@ -94,15 +94,10 @@ const WEEKLY_NEWS = (window.NEWS_DATA || []).map(n => ({
 
 const NEWS = [
   { date: '2026-12-08', type: '城市实践', title: '邯郸经开 π·OPC 生态服务平台完成 ICP 备案，成为河北首个独立运营 OPC 平台', desc: '整合算力、模型、数据、工具、订单、政策六大资源，首批发布 9 个政企 AI 场景订单总金额超 130 万元。', source: 'https://kjt.hebei.gov.cn/hebkj/xwzx15/sxkj/hd5/2026120815201433418/index.html' },
-  { date: '2026-11-17', type: '政策速递', title: '工信部印发《国家中小企业公共服务示范平台（基地）基地类建设指引》', desc: '国家中小企业服务网同步更新政策字典，覆盖全国 28 万余条政策，支持政策 AI 智能解读与申报项目查询。', source: 'https://www.chinasme.cn/' },
-  { date: '2026-11-03', type: '政策速递', title: '国家发改委向民营企业公开推介 50 个投资项目', desc: '全国向民间资本推介项目平台持续展示各地区纳入全国重点民间投资项目库的项目清单。', source: 'https://www.tzxm.gov.cn/' },
   { date: '2026-10-19', type: '城市实践', title: '青岛老城接住"一人公司"：市南区发布 13 方面政策清单', desc: '专属算力券单主体最高 20 万元，每年开放不少于 50 个 AIGC 视频需求，设立 OPC 创业者服务驿站。', source: 'https://www.qingdao.gov.cn/ywdt/qsdt/202610/t20261019_10756114.shtml' },
   { date: '2026-09-20', type: '行业洞察', title: 'WAIC 发布《2026 中国 OPC 深度洞察报告》：超八成团队有试用用户', desc: '报告指出仅约三分之一 OPC 团队拿到付费收入，资金、场景与订单是主要瓶颈。', source: 'https://tidenews.com.cn/news.html?id=3635278' },
   { date: '2026-08-26', type: '城市实践', title: '厦门 OPC 公共服务平台（测试版）正式发布', desc: '以官网为统一入口，构建动态资讯、社区服务、产品工具、数据资源、普惠算力、场景供需六大核心功能。', source: 'https://xmtorch.xm.gov.cn/gxqdt_82627/mtjj/82690/202608/t20260826_3014335.html' },
-  { date: '2026-08-03', type: '政策速递', title: '汶上县发布支持人工智能 OPC 创新发展行动方案', desc: '力争 3 年建成百个特色载体、培育千家创业主体、集聚万名 OPC 创新人才。', source: 'http://www.wenshang.gov.cn/art/2026/8/3/art_109007_2793217.html' },
   { date: '2026-06-22', type: '城市实践', title: '昌平"全生态陪伴式创业"让 OPC 超级个体不再孤军奋战', desc: '组建导师团、发布央企需求清单、以揭榜挂帅和场景券匹配项目订单，设 OPC 种子赛道。', source: 'https://caijing.chinadaily.com.cn/a/202606/22/WS6a38fc8ca310d709c2fb96ba.html' },
-  { date: '2026-05-20', type: '政策速递', title: '海南出台支持人工智能 OPC 创新发展若干措施，6 月 20 日起施行', desc: '构建"一核两极、多点联动"格局，每年遴选 1—3 个优质社区给予最高 800 万元奖励。', source: 'https://www.opcchina.ai/?page_id=4025&user=1' },
-  { date: '2026-03-23', type: '政策速递', title: '成都拟出台 13 条 OPC 硬核政策，累计补贴最高 2500 万元', desc: '算力券每年最高 500 万元、模型券最高 100 万元，先行布局 10 家以上高水平 OPC 社区。', source: 'https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS69c267b7a310942cc49a4b8f.html' },
   // 官方媒体报道新闻（浏览器直载，按日期倒序）
   ...(window.NEWS_MEDIA_DATA || []).map(n => ({ ...n, isMedia: true })),
 ];
@@ -642,7 +637,7 @@ function renderNews(type = 'all') {
     const d = n.date.split('-');
     return `<div class="news-item">
       <div class="news-date"><b>${d[2]}</b>${d[0]}-${d[1]}</div>
-      <div class="news-main"><span class="tag ${n.type === '政策速递' ? '' : 'cyan'}">${esc(n.type)}</span>
+      <div class="news-main"><span class="tag cyan">${esc(n.type)}</span>
         ${n.isMedia && n.media ? `<span class="tag media-tag" title="官方媒体报道">${esc(n.media)}</span>` : ''}
         <h3 style="margin-top:6px">${esc(n.title)}</h3><p>${esc(n.desc)}</p></div>
       <a class="news-arrow" href="${esc(n.source)}" target="_blank" rel="noopener" title="查看原文">→</a>
