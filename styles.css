@@ -259,6 +259,7 @@ button{cursor:pointer}
 .ability-form input:focus,.ability-form select:focus,.ability-form textarea:focus{border-color:var(--blue)}
 .ability-form .btn{margin-top:4px}
 .form-tip{font-size:12px;color:#059669;background:#ecfdf5;padding:8px 12px;border-radius:8px}
+.form-tip.tip-error{color:#b45309;background:#fffbeb;line-height:1.7}
 
 /* ============ 页脚 ============ */
 .footer{background:var(--navy);color:#cbd5e1;padding:44px 0 34px}

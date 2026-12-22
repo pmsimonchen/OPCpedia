@@ -819,12 +819,14 @@ function bindEvents() {
     const tip = $('#formTip');
     const btn = form.querySelector('button[type="submit"]');
     tip.hidden = true;
+    tip.classList.remove('tip-error');
     btn.disabled = true;
     const originalText = btn.textContent;
     btn.textContent = '提交中…';
 
+    const subject = 'OPCpedia 能力登记：' + name + ' - ' + skill;
     const payload = {
-      '_subject': 'OPCpedia 能力登记：' + name + ' - ' + skill,
+      '_subject': subject,
       '_replyto': email,
       '_captcha': 'false',
       '_template': 'table',
@@ -836,23 +838,47 @@ function bindEvents() {
       '联系电话': phone || '未填写'
     };
 
+    // 兜底：自动发送失败时，预填全部内容打开邮件客户端，用户点发送即可
+    const mailBody = [
+      '姓名/团队：' + name,
+      '核心能力：' + skill,
+      '所在城市：' + (city || '未填写'),
+      '交付案例：' + (caseInfo || '未填写'),
+      '联系邮箱：' + email,
+      '联系电话：' + (phone || '未填写')
+    ].join('\n');
+    const mailto = 'mailto:pmsimonchen@163.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody);
+    const fallback = () => {
+      tip.innerHTML = '自动发送未成功，已为你填好邮件内容 — <a href="' + mailto + '" style="color:#0ea5e9;text-decoration:underline">点击这里打开邮件发送</a>，在邮件中点「发送」即可完成登记。';
+      tip.classList.add('tip-error');
+      tip.hidden = false;
+      toast('自动发送未成功，请点击提示中的邮件链接发送');
+    };
+
+    // 8 秒超时，避免 fetch 挂起导致按钮永久停在"提交中…"
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const resp = await fetch('https://formsubmit.co/ajax/pmsimonchen@163.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
+      clearTimeout(timer);
       const data = await resp.json().catch(() => ({}));
       if (resp.ok && data.success !== false) {
         tip.textContent = '您发布的能力已登记，后续会通知您';
+        tip.classList.remove('tip-error');
         tip.hidden = false;
         toast('您发布的能力已登记，后续会通知您');
         form.reset();
       } else {
-        toast('提交未成功，请稍后重试或直接邮件联系');
+        fallback();
       }
     } catch (err) {
-      toast('网络异常，请稍后重试或直接邮件联系');
+      clearTimeout(timer);
+      fallback();
     } finally {
       btn.disabled = false;
       btn.textContent = originalText;
