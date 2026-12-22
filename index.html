@@ -79,7 +79,7 @@
     <div class="section-head">
       <div>
         <h2 class="section-title">全国 OPC 生态分布</h2>
-        <p class="section-desc">点击城市查看当地政策与社区（数据为演示样本，持续更新中）</p>
+        <p class="section-desc">点击城市查看当地政策与社区（持续更新中）</p>
       </div>
       <div class="legend">
         <span><i class="dot dot-lg"></i> 政策与社区密集</span>
@@ -269,8 +269,10 @@
           <input type="text" id="abSkill" placeholder="核心能力，如 AIGC 视频、智能体开发" required />
           <select id="abCity"><option value="">所在城市</option></select>
           <textarea id="abCase" rows="3" placeholder="简单描述一个交付案例（选填）"></textarea>
+          <input type="email" id="abEmail" placeholder="联系邮箱（必填）" required />
+          <input type="tel" id="abPhone" placeholder="联系电话（选填）" />
           <button class="btn btn-primary" type="submit">提交能力登记表</button>
-          <p class="form-tip" id="formTip" hidden>已收到！这是演示原型，数据仅保存在本地页面。</p>
+          <p class="form-tip" id="formTip" hidden>您发布的能力已登记，后续会通知您</p>
         </form>
       </div>
     </div>
@@ -287,7 +289,7 @@
     <div class="footer-links">
       <a href="#policy">政策库</a><a href="#community">基地社区</a><a href="#project">项目赛事</a><a href="#news">资讯动态</a><a href="#match">供需对接</a>
     </div>
-    <p class="footer-note">本网站为演示原型，数据来自公开渠道整理，仅供参考。<br />政策效力与申报条件以各地官方最新发布为准。</p>
+    <p class="footer-note">数据来自公开渠道整理，仅供参考。<br />政策效力与申报条件以各地官方最新发布为准。</p>
   </div>
 </footer>
 
@@ -303,7 +305,7 @@
 <div class="ai-fab" id="aiFab" title="AI 助手">✦</div>
 <div class="ai-panel" id="aiPanel" hidden>
   <div class="ai-head">
-    <div><span class="ai-avatar">✦</span><strong>OPC 智能助手</strong><small>基于站内数据的检索问答 · 演示版</small></div>
+    <div><span class="ai-avatar">✦</span><strong>OPC 智能助手</strong><small>基于站内数据的检索问答</small></div>
     <button id="aiClose" aria-label="关闭">×</button>
   </div>
   <div class="ai-messages" id="aiMessages">
@@ -319,7 +321,7 @@
 <div class="modal-mask" id="testMask" hidden>
   <div class="modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="testClose" aria-label="关闭">×</button>
-    <div class="test-head"><h2>我能申请哪些 OPC 政策？</h2><p>回答 4 个问题，为你筛选可能匹配的政策（演示版规则匹配）</p></div>
+    <div class="test-head"><h2>我能申请哪些 OPC 政策？</h2><p>回答 4 个问题，为你筛选可能匹配的政策</p></div>
     <div class="test-body" id="testBody"></div>
     <div class="test-foot"><button class="btn btn-primary" id="testNext">下一步</button></div>
   </div>

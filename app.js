@@ -1,6 +1,6 @@
 /* ============================================================
-   OPC 信息聚合平台 · 演示原型数据与应用逻辑
-   数据基于公开资料整理，仅供产品演示；效力以官方发布为准。
+   OPC 信息聚合平台 · 数据与应用逻辑
+   数据基于公开资料整理，效力以官方发布为准。
    ============================================================ */
 
 /* ---------- 1. 数据层 ---------- */
@@ -710,7 +710,7 @@ function renderTest() {
     if (!matched.length) matched = POLICIES.filter(p => p.amount !== '—').slice(0, 3);
     $('#testBody').innerHTML = `<div class="test-result"><h3>✨ 为你匹配到 ${matched.length} 条可能适合的政策</h3>
       ${matched.map(p => `<div class="match-policy"><h4>${esc(p.name)}</h4><p>${esc(p.amountText||p.amount)} · ${esc(p.region||'全国')} · ${esc(p.summary.slice(0,60))}…</p></div>`).join('')}
-      <p style="font-size:12px;color:#94a3b8;margin-top:14px">以上为演示版规则匹配结果，具体申报请以官方原文为准。</p></div>`;
+      <p style="font-size:12px;color:#94a3b8;margin-top:14px">以上为规则匹配结果，具体申报请以官方原文为准。</p></div>`;
     $('#testNext').textContent = '重新测试';
   }
 }
@@ -725,7 +725,7 @@ function aiReply(q) {
   if (/赛事|大赛|比赛/.test(s)) return { text: '正在报名的有：2026 全球超级个体（OPC 3.0）创新创业大赛、上海 OPC 超级个体创新创业大赛（截止 2027-01-10）、昌平 CDIC OPC 种子赛道。可在"项目赛事"页查看。', source: 'http://opc.gecacademy.cn/' };
   if (/订单|场景|客户/.test(s)) return { text: '各地正在开放真实场景：邯郸首批 9 个政企 AI 订单超 130 万元；青岛每年不少于 50 个 AIGC 视频需求；北京亦庄把大订单拆解为原子化任务并提供交付兜底。', source: 'https://www.beijing.gov.cn/ywdt/gzdt/202612/t20261203_4965073.html' };
   if (/自测|申请|匹配/.test(s)) return { text: '点击政策库右上角的"我能申请吗？自测"，回答 4 个问题即可获得匹配政策清单。', source: '' };
-  return { text: '我是基于站内数据的演示版助手（已收录 ' + POLICIES.length + ' 条政策）。你可以问我"成都有什么 OPC 政策""免费工位怎么找""哪些赛事在报名"等问题。更多结构化信息请在政策库、社区库和项目赛事中筛选查看。', source: '' };
+  return { text: '我是基于站内数据的助手（已收录 ' + POLICIES.length + ' 条政策）。你可以问我"成都有什么 OPC 政策""免费工位怎么找""哪些赛事在报名"等问题。更多结构化信息请在政策库、社区库和项目赛事中筛选查看。', source: '' };
 }
 
 function pushAiMsg(role, html) {
@@ -794,13 +794,69 @@ function bindEvents() {
     renderNews(b.dataset.news);
   }));
 
-  // 能力表单
+  // 能力表单（提交后经 FormSubmit 发送邮件登记）
   $('#abCity').innerHTML = '<option value="">所在城市</option>' + unique(COMMUNITIES.map(c => c.city)).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('#abilityForm').addEventListener('submit', e => {
+  $('#abilityForm').addEventListener('submit', async e => {
     e.preventDefault();
-    $('#formTip').hidden = false;
-    toast('能力登记已提交（演示数据仅保留在当前页面）');
-    e.target.reset();
+    const form = e.target;
+    const name = $('#abName').value.trim();
+    const skill = $('#abSkill').value.trim();
+    const email = $('#abEmail').value.trim();
+    const phone = $('#abPhone').value.trim();
+    const city = $('#abCity').value;
+    const caseInfo = $('#abCase').value.trim();
+
+    // 验证：必填项
+    if (!name || !skill || !email) {
+      toast('请填写名字、核心能力和联系邮箱');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast('请填写有效的联系邮箱');
+      return;
+    }
+
+    const tip = $('#formTip');
+    const btn = form.querySelector('button[type="submit"]');
+    tip.hidden = true;
+    btn.disabled = true;
+    const originalText = btn.textContent;
+    btn.textContent = '提交中…';
+
+    const payload = {
+      '_subject': 'OPCpedia 能力登记：' + name + ' - ' + skill,
+      '_replyto': email,
+      '_captcha': 'false',
+      '_template': 'table',
+      '姓名/团队': name,
+      '核心能力': skill,
+      '所在城市': city || '未填写',
+      '交付案例': caseInfo || '未填写',
+      '联系邮箱': email,
+      '联系电话': phone || '未填写'
+    };
+
+    try {
+      const resp = await fetch('https://formsubmit.co/ajax/pmsimonchen@163.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.success !== false) {
+        tip.textContent = '您发布的能力已登记，后续会通知您';
+        tip.hidden = false;
+        toast('您发布的能力已登记，后续会通知您');
+        form.reset();
+      } else {
+        toast('提交未成功，请稍后重试或直接邮件联系');
+      }
+    } catch (err) {
+      toast('网络异常，请稍后重试或直接邮件联系');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
   });
 
   // 自测
