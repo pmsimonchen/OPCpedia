@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专家库 · OPC百科</title>
+  <meta name="description" content="OPC百科专家库——汇聚可提供课程培训、赛事评审、项目辅导等服务的专家，与全国 OPC 创业主体精准对接。" />
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+  /* ============ 专家库专用样式 ============ */
+  .ex-hero{background:linear-gradient(135deg,#0b1b34 0%,#132c53 55%,#0e3a5c 100%);padding:60px 0 96px}
+  .ex-hero-inner{position:relative;z-index:1}
+  .ex-hero h1{font-size:clamp(30px,4.5vw,46px);line-height:1.2;font-weight:800;letter-spacing:-1px;color:#fff}
+  .ex-hero h1 span{background:linear-gradient(90deg,#7dd3fc,#38bdf8,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ex-hero .hero-sub{margin-bottom:26px}
+  .ex-hero-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  /* 统计 */
+  .ex-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+  .ex-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 12px;text-align:center;backdrop-filter:blur(6px)}
+  .ex-stat-num{font-size:28px;font-weight:800;line-height:1;color:#fff}
+  .ex-stat-num small{font-size:13px;color:#7dd3fc;margin-left:2px}
+  .ex-stat-label{font-size:12px;color:#94a3b8;margin-top:8px}
+
+  /* 专家卡片 */
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  .ex-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    box-shadow:var(--shadow);transition:.22s;display:flex;flex-direction:column;position:relative;overflow:hidden;
+  }
+  .ex-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#bfdbfe}
+  .ex-card.featured::before{content:"✦ 推荐";position:absolute;top:0;right:0;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-bottom-left-radius:12px}
+  .ex-card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .ex-avatar{
+    width:56px;height:56px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:22px;font-weight:800;letter-spacing:1px;
+  }
+  .ex-who{min-width:0}
+  .ex-name{font-size:17px;font-weight:800;color:var(--navy);line-height:1.3}
+  .ex-title{font-size:12px;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex-org{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .ex-svc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .ex-svc .svc{font-size:11px;padding:3px 9px;border-radius:6px;background:#eff6ff;color:var(--blue);font-weight:600;border:1px solid #dbeafe}
+  .ex-svc .svc.b{background:#f5f3ff;color:#7c3aed;border-color:#ede9fe}
+  .ex-svc .svc.c{background:#ecfeff;color:#0891b2;border-color:#cffafe}
+  .ex-svc .svc.grey{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+  .ex-skill{font-size:13px;color:var(--ink);line-height:1.6;font-weight:600;margin-bottom:6px}
+  .ex-skill-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px}
+  .ex-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+  .ex-city{display:inline-flex;align-items:center;gap:4px}
+  .ex-detail-link{color:var(--blue);font-weight:600;cursor:pointer}
+  .ex-card:hover .ex-detail-link{text-decoration:underline}
+
+  /* CTA */
+  .ex-cta{background:linear-gradient(135deg,#0b1b34,#12294a);border-radius:var(--radius);padding:44px 40px;color:#fff;text-align:center;position:relative;overflow:hidden}
+  .ex-cta::after{content:"";position:absolute;width:360px;height:360px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.3),transparent 65%)}
+  .ex-cta-inner{position:relative;z-index:1}
+  .ex-cta h2{font-size:26px;font-weight:800;margin-bottom:10px}
+  .ex-cta p{color:#cbd5e1;font-size:14px;max-width:560px;margin:0 auto 22px;line-height:1.8}
+  .ex-cta .btn{font-size:15px;padding:12px 34px}
+
+  /* 弹窗 */
+  .ex-modal .ex-m-head{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .ex-modal .ex-m-head .ex-avatar{width:64px;height:64px;border-radius:18px;font-size:24px}
+  .ex-modal .ex-m-name{font-size:21px;font-weight:800;color:var(--navy)}
+  .ex-modal .ex-m-title{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .ex-modal .ex-m-row{display:flex;gap:10px;font-size:13px;margin-bottom:10px}
+  .ex-modal .ex-m-row .k{color:var(--muted);min-width:72px;flex-shrink:0}
+  .ex-modal .ex-m-row .v{color:var(--ink);line-height:1.7}
+  .ex-modal .ex-m-bio{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.85;color:var(--ink-2);margin-top:6px}
+  .ex-modal .ex-m-sec-t{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px;margin:16px 0 8px}
+
+  @media(max-width:640px){
+    .ex-stats{grid-template-columns:repeat(2,1fr)}
+    .ex-cta{padding:32px 22px}
+  }
+  </style>
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="topbar" id="topbar">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="OPC百科首页">
+      <img class="brand-logo" src="logo-full.svg" alt="OPC百科 · OPCpedia" />
+      <img class="brand-logo-sm" src="logo-mark.svg" alt="OPC百科" />
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="index.html#policy" class="nav-link">政策库</a>
+      <a href="index.html#community" class="nav-link">基地社区</a>
+      <a href="index.html#project" class="nav-link">项目赛事</a>
+      <a href="index.html#news" class="nav-link">资讯动态</a>
+      <a href="index.html#match" class="nav-link">供需对接</a>
+      <a href="experts.html" class="nav-link active">专家库</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="expert-apply.html">申请入驻</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero ex-hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner ex-hero-inner">
+    <div class="hero-badge">✦ OPC 专家库</div>
+    <h1>汇聚专业力量，<br /><span>赋能每一位超级个体。</span></h1>
+    <p class="hero-sub">课程培训 · 赛事评审 · 项目辅导 —— 在这里找到懂 OPC 的专家，也让专业能力被更多创业主体看见。</p>
+    <div class="ex-hero-btns">
+      <a class="btn btn-primary" href="expert-apply.html">申请入驻专家库 →</a>
+      <a class="btn btn-ghost" href="#directory">浏览专家</a>
+    </div>
+    <div class="ex-stats" id="exStats"></div>
+  </div>
+</section>
+
+<!-- ============ 专家名录 ============ -->
+<section class="section" id="directory">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">专家名录 <span class="title-count" id="exCount">0</span></h2>
+        <p class="section-desc">按服务类型、地区与领域筛选 · 点击卡片查看完整介绍 · 信息公开展示姓名、单位、职务与擅长领域</p>
+      </div>
+    </div>
+
+    <div class="filterbar" id="exFilters">
+      <div class="filter-group">
+        <label>专家服务</label>
+        <select id="fService"><option value="">全部服务</option></select>
+      </div>
+      <div class="filter-group">
+        <label>所在地区</label>
+        <select id="fCity"><option value="">全国</option></select>
+      </div>
+      <div class="filter-group">
+        <label>从业年限</label>
+        <select id="fYears"><option value="">全部</option></select>
+      </div>
+      <div class="filter-group search-inline">
+        <label>关键词（姓名 / 单位 / 擅长领域 / 标签）</label>
+        <input id="fKeyword" type="text" placeholder="如：AI智能体、融资、政策申报…" />
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnReset">重置</button>
+    </div>
+
+    <div class="result-bar">
+      <div>共找到 <b id="exResultNum">0</b> 位专家</div>
+    </div>
+
+    <div class="ex-grid" id="exGrid"></div>
+    <div class="empty" id="exEmpty" hidden>没有符合条件的专家，试试调整筛选条件。</div>
+  </div>
+</section>
+
+<!-- ============ 申请入驻 CTA ============ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="ex-cta">
+      <div class="ex-cta-inner">
+        <h2>想成为 OPC 专家库的一员？</h2>
+        <p>如果你能提供课程培训、赛事评审、项目辅导等专业服务，欢迎申请入驻。通过核验后，你的信息将展示在专家库，与全国 OPC 创业主体精准对接。</p>
+        <a class="btn btn-primary" href="expert-apply.html">立即申请入驻 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 底部 ============ -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img class="brand-logo" src="logo-full.svg" alt="OPC百科 · OPCpedia" />
+      <p class="footer-brand-slogan">超级个体的信息基础设施</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#policy">政策库</a><a href="index.html#community">基地社区</a><a href="index.html#project">项目赛事</a><a href="index.html#news">资讯动态</a><a href="index.html#match">供需对接</a><a href="experts.html">专家库</a>
+    </div>
+    <p class="footer-note">数据来自公开渠道与专家申请，仅供参考。<br />政策效力与申报条件以各地官方最新发布为准。</p>
+  </div>
+</footer>
+
+<!-- ============ 详情弹窗 ============ -->
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal ex-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <div id="exModalBody"></div>
+  </div>
+</div>
+
+<script src="experts-data.js"></script>
+<script>
+(function(){
+  var DATA = window.EXPERTS_DATA || [];
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+  var svcClass = {'课程培训':'','赛事评审':' b','项目辅导':' c','其他':' grey'};
+
+  // 统计看板
+  var cities = {}, svcSet = {};
+  DATA.forEach(function(e){
+    if(e.city) cities[e.city]=1;
+    (e.services||[]).forEach(function(s){ svcSet[s]=1; });
+  });
+  $('#exStats').innerHTML =
+    '<div class="ex-stat"><div class="ex-stat-num">'+DATA.length+'<small>位</small></div><div class="ex-stat-label">入驻专家</div></div>'+
+    '<div class="ex-stat"><div class="ex-stat-num">'+Object.keys(cities).length+'<small>个</small></div><div class="ex-stat-label">覆盖城市</div></div>'+
+    '<div class="ex-stat"><div class="ex-stat-num">'+Object.keys(svcSet).length+'<small>类</small></div><div class="ex-stat-label">专家服务</div></div>'+
+    '<div class="ex-stat"><div class="ex-stat-num">'+DATA.reduce(function(n,e){return n+(e.tags||[]).length;},0)+'<small>项</small></div><div class="ex-stat-label">专业标签</div></div>';
+
+  // 填充下拉
+  function fillSelect(sel, arr){
+    arr.forEach(function(v){
+      var o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o);
+    });
+  }
+  var svcOrder=['课程培训','赛事评审','项目辅导','其他'];
+  fillSelect($('#fService'), svcOrder.filter(function(s){return svcSet[s];}));
+  fillSelect($('#fCity'), Object.keys(cities).sort(function(a,b){return a.localeCompare(b,'zh');}));
+  fillSelect($('#fYears'), ['1 年以内','1–3 年','3–5 年','5–10 年','10 年以上'].filter(function(y){return DATA.some(function(e){return e.years===y;});}));
+
+  function avatar(e){ return '<div class="ex-avatar" style="background:linear-gradient(135deg,'+esc(e.color||'#2563eb')+','+esc(e.color||'#2563eb')+'cc)">'+esc(e.name.charAt(0))+'</div>'; }
+
+  function render(list){
+    $('#exCount').textContent = DATA.length;
+    $('#exResultNum').textContent = list.length;
+    $('#exEmpty').hidden = list.length>0;
+    $('#exGrid').innerHTML = list.map(function(e){
+      var svc=(e.services||[]).map(function(s){return '<span class="svc'+(svcClass[s]||'')+'">'+esc(s)+'</span>';}).join('');
+      var tags=(e.tags||[]).slice(0,3).map(function(t){return '<span class="tag grey">'+esc(t)+'</span>';}).join('');
+      return '<article class="ex-card'+(e.featured?' featured':'')+'" data-id="'+esc(e.id)+'">'+
+        '<div class="ex-card-head">'+avatar(e)+'<div class="ex-who">'+
+          '<div class="ex-name">'+esc(e.name)+'</div>'+
+          '<div class="ex-title">'+esc(e.title)+'</div>'+
+          '<div class="ex-org">'+esc(e.org)+'</div>'+
+        '</div></div>'+
+        '<div class="ex-svc">'+svc+'</div>'+
+        '<div class="ex-skill-label">擅长领域</div>'+
+        '<div class="ex-skill">'+esc(e.skills)+'</div>'+
+        '<div class="ex-tags">'+tags+'</div>'+
+        '<div class="ex-card-foot"><span class="ex-city">◉ '+esc(e.city)+' · '+esc(e.years)+'</span><span class="ex-detail-link">查看详情 →</span></div>'+
+      '</article>';
+    }).join('');
+
+    $$('.ex-card').forEach(function(card){
+      card.addEventListener('click', function(){ openModal(card.getAttribute('data-id')); });
+    });
+  }
+
+  function apply(){
+    var svc=$('#fService').value, city=$('#fCity').value, years=$('#fYears').value;
+    var kw=$('#fKeyword').value.trim().toLowerCase();
+    var list=DATA.filter(function(e){
+      if(svc && (e.services||[]).indexOf(svc)<0) return false;
+      if(city && e.city!==city) return false;
+      if(years && e.years!==years) return false;
+      if(kw){
+        var hay=[e.name,e.title,e.org,e.city,e.skills,e.bio].concat(e.services||[],e.tags||[]).join(' ').toLowerCase();
+        if(hay.indexOf(kw)<0) return false;
+      }
+      return true;
+    });
+    // 推荐优先
+    list.sort(function(a,b){ return (b.featured?1:0)-(a.featured?1:0); });
+    render(list);
+  }
+
+  function openModal(id){
+    var e=DATA.filter(function(x){return x.id===id;})[0]; if(!e) return;
+    var svc=(e.services||[]).map(function(s){return '<span class="svc'+(svcClass[s]||'')+'">'+esc(s)+'</span>';}).join('');
+    var tags=(e.tags||[]).map(function(t){return '<span class="tag grey">'+esc(t)+'</span>';}).join('');
+    $('#exModalBody').innerHTML=
+      '<div class="ex-m-head">'+avatar(e)+'<div><div class="ex-m-name">'+esc(e.name)+'</div><div class="ex-m-title">'+esc(e.title)+' · '+esc(e.org)+'</div></div></div>'+
+      '<div class="ex-m-sec-t">基本信息</div>'+
+      '<div class="ex-m-row"><span class="k">所在地区</span><span class="v">'+esc(e.city)+'</span></div>'+
+      '<div class="ex-m-row"><span class="k">从业年限</span><span class="v">'+esc(e.years)+'</span></div>'+
+      '<div class="ex-m-sec-t">可提供专家服务</div><div class="ex-svc">'+svc+'</div>'+
+      '<div class="ex-m-sec-t">擅长领域 / 服务</div><div class="ex-m-row"><span class="v">'+esc(e.skills)+'</span></div>'+
+      '<div class="ex-m-sec-t">从业经历</div><div class="ex-m-bio">'+esc(e.bio)+'</div>'+
+      (tags?'<div class="ex-m-sec-t">专业标签</div><div class="ex-tags">'+tags+'</div>':'')+
+      '<div style="margin-top:20px;text-align:center"><a class="btn btn-outline btn-sm" href="expert-apply.html">申请入驻专家库 →</a></div>';
+    $('#modalMask').hidden=false;
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(){ $('#modalMask').hidden=true; document.body.style.overflow=''; }
+
+  ['fService','fCity','fYears'].forEach(function(id){ $('#'+id).addEventListener('change',apply); });
+  $('#fKeyword').addEventListener('input',apply);
+  $('#btnReset').addEventListener('click',function(){ $('#fService').value=''; $('#fCity').value=''; $('#fYears').value=''; $('#fKeyword').value=''; apply(); });
+  $('#modalClose').addEventListener('click',closeModal);
+  $('#modalMask').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+
+  // 移动端导航
+  $('#menuToggle').addEventListener('click',function(){ $('#mainNav').classList.toggle('open'); });
+
+  apply();
+})();
+</script>
+</body>
+</html>
